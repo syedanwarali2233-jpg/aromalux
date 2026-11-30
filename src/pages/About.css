@@ -1,0 +1,131 @@
+.about-story {
+  padding: 80px 0;
+}
+
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about-story__media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+  background-color: var(--color-stone);
+}
+
+.about-story__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-story__paragraph {
+  margin-top: 18px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.about-story__cta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-philosophy {
+  background-color: var(--color-obsidian);
+  color: var(--color-text-on-dark);
+  padding: 80px 0;
+}
+
+.about-philosophy__header {
+  margin-bottom: 40px;
+}
+
+.about-philosophy__title {
+  color: var(--color-white);
+}
+
+.about-philosophy__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.about-philosophy__card {
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  padding: 30px 26px;
+}
+
+.about-philosophy__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-gold-light);
+  margin-bottom: 14px;
+}
+
+.about-philosophy__card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-white);
+  margin-bottom: 10px;
+}
+
+.about-philosophy__card-text {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-text-muted-on-dark);
+}
+
+.about-promise {
+  padding: 80px 0;
+}
+
+.about-promise__box {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.about-promise__text {
+  margin-top: 14px;
+  max-width: 60ch;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .about-story__grid,
+  .about-philosophy__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-promise__box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-story,
+  .about-philosophy,
+  .about-promise {
+    padding: 56px 0;
+  }
+}
