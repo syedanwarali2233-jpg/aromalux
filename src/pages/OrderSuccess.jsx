@@ -1,51 +1,50 @@
+
 import { Link } from 'react-router-dom';
-import { CheckCircle2, MapPin, Package } from 'lucide-react';
+import { CheckCircle2, MapPin, Package, CreditCard } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { formatINR } from '../data/products';
 import './OrderSuccess.css';
 
-const fallbackDemoOrder = {
-  orderId: 'ALX-482910',
-  paymentStatus: 'DEMO_FRONTEND_ONLY',
-  customerAddress: {
-    fullName: 'Aarav Mehta',
-    mobileNumber: '9876543210',
-    email: 'aarav.mehta@example.com',
-    houseNumber: 'Flat 12B, Crestview Towers',
-    streetArea: 'Worli Sea Face',
-    landmark: 'Opposite Seafront Promenade',
-    city: 'Mumbai',
-    state: 'Maharashtra',
-    pinCode: '400018',
-    deliveryInstructions: 'Call upon arrival at the main gate.',
-  },
-  items: [
-    {
-      productId: 'aromalux-001',
-      name: 'Oud Royale',
-      price: 1499,
-      quantity: 1,
-      lineTotal: 1499,
-    },
-    {
-      productId: 'aromalux-002',
-      name: 'Velvet Rose',
-      price: 999,
-      quantity: 1,
-      lineTotal: 999,
-    },
-  ],
-  pricing: {
-    subtotal: 2498,
-    deliveryCharge: 0,
-    totalAmount: 2498,
-  },
-};
-
 export default function OrderSuccess() {
   const { lastOrder } = useCart();
-  const order = lastOrder || fallbackDemoOrder;
-  const { customerAddress, items, pricing, orderId } = order;
+
+  if (!lastOrder || lastOrder.paymentStatus !== 'Paid') {
+    return (
+      <div className="order-success-page">
+        <section className="page-banner">
+          <div className="container">
+            <span className="section-kicker section-kicker--light">
+              Order Status
+            </span>
+            <h1 className="page-banner__title">No Confirmed Order</h1>
+          </div>
+        </section>
+
+        <section className="order-success-content">
+          <div className="container">
+            <div className="order-success-card">
+              <h2>Order not found</h2>
+              <p>
+                A confirmed order will appear here after successful payment
+                verification.
+              </p>
+              <Link to="/shop" className="btn btn-gold">
+                Browse Perfumes
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  const {
+    customerAddress,
+    items,
+    pricing,
+    orderId,
+    paymentId,
+  } = lastOrder;
 
   return (
     <div className="order-success-page">
@@ -56,8 +55,7 @@ export default function OrderSuccess() {
           </span>
           <h1 className="page-banner__title">Order Placed Successfully</h1>
           <p className="page-banner__subtitle">
-            Thank you for choosing AromaLux. Your fragrance order summary is
-            displayed below.
+            Thank you for choosing AromaLux. Your payment has been verified.
           </p>
         </div>
       </section>
@@ -73,8 +71,8 @@ export default function OrderSuccess() {
                 Order #{orderId} Confirmed
               </h2>
               <p className="order-success-banner__text">
-                Thank you, {customerAddress.fullName}. This is a frontend demo
-                confirmation preview—no real payment was charged.
+                Thank you, {customerAddress.fullName}. Your payment was
+                successfully verified and your order has been placed.
               </p>
             </div>
           </div>
@@ -87,8 +85,11 @@ export default function OrderSuccess() {
               </div>
 
               <ul className="order-success-items">
-                {items.map((item) => (
-                  <li key={item.productId} className="order-success-item">
+                {items.map((item, index) => (
+                  <li
+                    key={`${item.productId}-${index}`}
+                    className="order-success-item"
+                  >
                     <div>
                       <span className="order-success-item__name">
                         {item.name}
@@ -97,6 +98,7 @@ export default function OrderSuccess() {
                         Qty: {item.quantity} × {formatINR(item.price)}
                       </span>
                     </div>
+
                     <span className="order-success-item__price tabular-price">
                       {formatINR(item.lineTotal)}
                     </span>
@@ -111,6 +113,7 @@ export default function OrderSuccess() {
                     {formatINR(pricing.subtotal)}
                   </span>
                 </div>
+
                 <div className="order-success-pricing__row">
                   <span>Delivery Charge</span>
                   <span className="tabular-price">
@@ -119,13 +122,32 @@ export default function OrderSuccess() {
                       : formatINR(pricing.deliveryCharge)}
                   </span>
                 </div>
+
                 <div className="order-success-pricing__total">
-                  <span>Total Amount</span>
+                  <span>Total Paid</span>
                   <span className="tabular-price">
                     {formatINR(pricing.totalAmount)}
                   </span>
                 </div>
               </div>
+
+              <div className="order-success-card__header">
+                <CreditCard size={18} aria-hidden="true" />
+                <h3>Payment Details</h3>
+              </div>
+
+              <dl className="order-address-details">
+                <div className="order-address-row">
+                  <dt>Payment Status</dt>
+                  <dd>Paid</dd>
+                </div>
+                {paymentId && (
+                  <div className="order-address-row">
+                    <dt>Payment ID</dt>
+                    <dd className="tabular-price">{paymentId}</dd>
+                  </div>
+                )}
+              </dl>
             </div>
 
             <div className="order-success-card">
@@ -139,20 +161,24 @@ export default function OrderSuccess() {
                   <dt>Recipient</dt>
                   <dd>{customerAddress.fullName}</dd>
                 </div>
+
                 <div className="order-address-row">
                   <dt>Mobile</dt>
                   <dd className="tabular-price">
                     {customerAddress.mobileNumber}
                   </dd>
                 </div>
+
                 <div className="order-address-row">
                   <dt>Email</dt>
                   <dd>{customerAddress.email}</dd>
                 </div>
+
                 <div className="order-address-row">
                   <dt>Address</dt>
                   <dd>
-                    {customerAddress.houseNumber}, {customerAddress.streetArea}
+                    {customerAddress.houseNumber},{' '}
+                    {customerAddress.streetArea}
                     <br />
                     Landmark: {customerAddress.landmark}
                     <br />
@@ -162,6 +188,7 @@ export default function OrderSuccess() {
                     </span>
                   </dd>
                 </div>
+
                 {customerAddress.deliveryInstructions && (
                   <div className="order-address-row">
                     <dt>Instructions</dt>

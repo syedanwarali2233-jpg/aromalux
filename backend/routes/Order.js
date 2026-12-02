@@ -4,30 +4,13 @@ const router = express.Router();
 const Order = require('../models/Order');
 const verifyAdmin = require('../middleware/auth');
 
-// PUBLIC: Place a new order
-router.post('/', async (req, res) => {
-  try {
-    const orderNumber = `ALX-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-    const order = await Order.create({
-      ...req.body,
-      orderNumber,
-    });
-
-    console.log('New order saved:', order.orderNumber);
-
-    res.status(201).json({
-      success: true,
-      order,
-    });
-  } catch (error) {
-    console.error('ORDER SAVE ERROR:', error);
-
-    res.status(500).json({
-      success: false,
-      message: error.message || 'Unable to place order',
-    });
-  }
+// Old public order creation is disabled.
+// Orders must now go through verified Razorpay payment.
+router.post('/', (req, res) => {
+  res.status(410).json({
+    success: false,
+    message: 'Please use the secure payment checkout.',
+  });
 });
 
 // ADMIN ONLY: Get all orders

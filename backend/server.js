@@ -6,6 +6,7 @@ require('dotenv').config();
 
 const orderRoutes = require('./routes/Order');
 const adminAuthRoutes = require('./routes/AdminAuth');
+const paymentRoutes = require('./routes/Payment');
 
 const app = express();
 
@@ -15,16 +16,22 @@ app.use(express.json());
 // Admin authentication
 app.use('/api/admin', adminAuthRoutes);
 
-// Orders API
+// Admin orders
 app.use('/api/orders', orderRoutes);
+
+// Razorpay payment routes
+app.use('/api/payment', paymentRoutes);
 
 app.get('/', (req, res) => {
   res.send('AromaLux Backend is Running!');
 });
 
-mongoose.connect(process.env.MONGO_URI)
+mongoose
+  .connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB Connected Successfully'))
-  .catch((err) => console.log('MongoDB Connection Error:', err.message));
+  .catch((err) =>
+    console.log('MongoDB Connection Error:', err.message)
+  );
 
 const PORT = process.env.PORT || 5000;
 
