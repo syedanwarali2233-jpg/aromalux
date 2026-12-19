@@ -31,20 +31,22 @@
   border-radius: var(--radius-sm);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+
+  transition: all 0.25s ease;
 }
 
-/* Normal hover: button white hi rahega */
+/* Normal button hover */
 .shop-filter-btn:hover:not(.shop-filter-btn--active) {
   background-color: #ffffff !important;
-  border-color: #000000 !important;
+  border-color: #D4AF37 !important;
   color: #333333 !important;
   -webkit-text-fill-color: #333333 !important;
+
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
 }
 
-/* Selected category: black background + golden text */
+/* Selected category button */
 .shop-filter-btn--active,
 .shop-filter-btn--active:hover,
 .shop-filter-btn--active:focus,
@@ -53,8 +55,15 @@
   border-color: #000000 !important;
   color: #D4AF37 !important;
   -webkit-text-fill-color: #D4AF37 !important;
+
   opacity: 1 !important;
   visibility: visible !important;
+}
+
+/* Active button lift animation */
+.shop-filter-btn--active:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
 }
 
 /* Product count */
@@ -85,5 +94,12 @@
 
   .shop-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .shop-filter-btn {
+    transition: none;
   }
 }
